@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Елена Морозова — Психолог | Консультации онлайн и офлайн</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.8/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.12/index.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#8B5CF6;--primary-light:#A78BFA;--primary-dark:#6D28D9;
+  --accent:#F59E0B;--accent-light:#FCD34D;
+  --bg:#FFFBF5;--bg2:#F5F0FF;--bg3:#FEF3E2;
+  --text:#1F2937;--text-light:#6B7280;
+  --card:#FFFFFF;--shadow:0 20px 60px rgba(139,92,246,0.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;transition:all .4s ease}
+.nav.scrolled{background:rgba(255,251,245,0.95);backdrop-filter:blur(20px);box-shadow:0 4px 30px rgba(0,0,0,0.06);padding:12px 5%}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--primary-dark);display:flex;align-items:center;gap:8px}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--text);text-decoration:none;font-size:.95rem;font-weight:500;position:relative;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);transition:width .3s}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:10px 24px;border-radius:50px;border:none;font-weight:600;cursor:pointer;transition:transform .3s,box-shadow .3s;font-size:.9rem}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(139,92,246,0.4)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:25px;height:2px;background:var(--text);transition:all .3s}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 5% 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(139,92,246,0.15),transparent 70%);border-radius:50%;animation:float 8s ease-in-out infinite}
+.hero::after{content:'';position:absolute;bottom:-150px;left:-150px;width:500px;height:500px;background:radial-gradient(circle,rgba(245,158,11,0.12),transparent 70%);border-radius:50%;animation:float 10s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;max-width:1400px;margin:0 auto;width:100%;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(245,158,11,0.05));border:1px solid rgba(245,158,11,0.3);padding:8px 18px;border-radius:50px;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:24px;animation:fadeInUp .8s ease}
+.hero-badge .pulse{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0.6)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
+.hero h1{font-size:clamp(2.2rem,4.5vw,4rem);line-height:1.1;margin-bottom:20px;animation:fadeInUp .8s ease .1s both}
+.hero h1 .highlight{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;display:inline-block}
+.hero-sub{font-size:1.15rem;color:var(--text-light);line-height:1.7;margin-bottom:32px;max-width:540px;animation:fadeInUp .8s ease .2s both}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;animation:fadeInUp .8s ease .3s both}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:16px 36px;border-radius:50px;border:none;font-weight:600;cursor:pointer;font-size:1rem;transition:all .3s;box-shadow:0 10px 30px rgba(139,92,246,0.3);display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(139,92,246,0.5)}
+.btn-secondary{background:transparent;color:var(--primary-dark);padding:16px 36px;border-radius:50px;border:2px solid var(--primary-light);font-weight:600;cursor:pointer;font-size:1rem;transition:all .3s}
+.btn-secondary:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.hero-stats{display:flex;gap:40px;animation:fadeInUp .8s ease .4s both}
+.stat-item .stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--primary-dark)}
+.stat-item .stat-label{font-size:.85rem;color:var(--text-light);margin-top:2px}
+
+.hero-image{position:relative;display:flex;justify-content:center;animation:fadeInRight 1s ease .3s both}
+.hero-img-wrapper{position:relative;width:450px;height:450px}
+.hero-img-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--primary-light),var(--accent-light));border-radius:40% 60% 60% 40% / 60% 40% 60% 40%;animation:morph 8s ease-in-out infinite;opacity:.3}
+@keyframes morph{0%,100%{border-radius:40% 60% 60% 40% / 60% 40% 60% 40%}50%{border-radius:60% 40% 40% 60% / 40% 60% 40% 60%}}
+.hero-photo{position:absolute;inset:20px;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);z-index:2;background:linear-gradient(135deg,#E9D5FF,#FDE68A)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block;transition:transform .6s ease}
+.hero-photo:hover img{transform:scale(1.05)}
+.floating-card{position:absolute;background:var(--card);border-radius:16px;padding:14px 18px;box-shadow:0 10px 40px rgba(0,0,0,0.1);z-index:3;display:flex;align-items:center;gap:10px;animation:floatCard 3s ease-in-out infinite}
+.fc-1{top:40px;left:-30px;animation-delay:0s}
+.fc-2{bottom:60px;right:-20px;animation-delay:1.5s}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fc-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.fc-icon.purple{background:rgba(139,92,246,0.15);color:var(--primary)}
+.fc-icon.amber{background:rgba(245,158,11,0.15);color:var(--accent)}
+.fc-text .fc-title{font-weight:600;font-size:.85rem}
+.fc-text .fc-sub{font-size:.75rem;color:var(--text-light)}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+
+.section{padding:100px 5%}
+.section-header{text-align:center;margin-bottom:60px}
+.section-tag{display:inline-block;background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(139,92,246,0.05));color:var(--primary);padding:6px 18px;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:16px}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:16px}
+.section-sub{color:var(--text-light);max-width:600px;margin:0 auto;font-size:1.05rem;line-height:1.7}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+.about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;max-width:1200px;margin:0 auto;align-items:center}
+.about-img{position:relative}
+.about-img-main{width:100%;aspect-ratio:1/1;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.about-img-main img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+.about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--card);padding:20px 24px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.1);text-align:center}
+.about-badge .ab-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--primary)}
+.about-badge .ab-text{font-size:.8rem;color:var(--text-light)}
+.about-content h2{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:20px}
+.about-content p{color:var(--text-light);line-height:1.8;margin-bottom:16px;font-size:1rem}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.about-feature{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--card);border-radius:16px;transition:transform .3s}
+.about-feature:hover{transform:translateY(-4px)}
+.af-icon{width:40px;height:40px;min-width:40px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem}
+.af-text .af-title{font-weight:600;font-size:.9rem;margin-bottom:2px}
+.af-text .af-desc{font-size:.8rem;color:var(--text-light)}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1200px;margin:0 auto}
+.service-card{background:var(--card);border-radius:24px;padding:32px;box-shadow:0 4px 20px rgba(0,0,0,0.05);transition:all .4s;cursor:pointer;position:relative;overflow:hidden;border:2px solid transparent;display:flex;flex-direction:column}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transition:transform .4s;transform-origin:left}
+.service-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:rgba(139,92,246,0.2)}
+.service-card:hover::before{transform:scaleX(1)}
+.sc-icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:20px;background:rgba(139,92,246,0.08)}
+.sc-icon.purple{background:rgba(139,92,246,0.12);color:var(--primary)}
+.sc-icon.amber{background:rgba(245,158,11,0.12);color:var(--accent)}
+.sc-icon.green{background:rgba(16,185,129,0.12);color:#10B981}
+.sc-icon.pink{background:rgba(236,72,153,0.12);color:#EC4899}
+.sc-icon.blue{background:rgba(59,130,246,0.12);color:#3B82F6}
+.sc-icon.teal{background:rgba(20,184,166,0.12);color:#14B8A6}
+.service-card h3{font-size:1.25rem;margin-bottom:10px}
+.service-card p{color:var(--text-light);font-size:.9rem;line-height:1.6;margin-bottom:20px;flex:1}
+.sc-footer{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid #f0f0f0;gap:12px}
+.sc-price{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--primary-dark);white-space:nowrap}
+.sc-price span{font-size:.8rem;color:var(--text-light);font-family:'Inter',sans-serif;font-weight:400}
+.sc-book{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:10px 22px;border-radius:50px;border:none;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .3s;white-space:nowrap}
+.sc-book:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(139,92,246,0.4)}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .3s}
+.modal-overlay.active{display:flex;opacity:1}
+.modal{background:var(--card);border-radius:28px;padding:40px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(.9);transition:transform .3s;position:relative}
+.modal-overlay.active .modal{transform:scale(1)}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:#f3f4f6;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.modal-close:hover{background:#e5e7eb;transform:rotate(90deg)}
+.modal h3{font-size:1.5rem;margin-bottom:8px}
+.modal .modal-sub{color:var(--text-light);margin-bottom:24px;font-size:.95rem}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-weight:600;font-size:.85rem;margin-bottom:6px;color:var(--text)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:2px solid #e5e7eb;border-radius:12px;font-size:.95rem;font-family:'Inter',sans-serif;transition:border-color .3s;background:#fff}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary)}
+.form-group textarea{resize:vertical;min-height:80px}
+
+.calendar{background:#fafafa;border-radius:16px;padding:20px;margin-bottom:20px}
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cal-header h4{font-size:1rem;font-weight:600}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:32px;height:32px;border-radius:50%;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-size:.9rem;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.cal-nav button:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px}
+.cal-weekdays span{text-align:center;font-size:.75rem;font-weight:600;color:var(--text-light);padding:4px}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day{text-align:center;padding:8px 4px;border-radius:10px;font-size:.85rem;cursor:pointer;transition:all .2s;border:none;background:transparent}
+.cal-day:hover:not(.disabled):not(.empty){background:rgba(139,92,246,0.1);color:var(--primary)}
+.cal-day.selected{background:var(--primary);color:#fff;font-weight:600}
+.cal-day.today{border:2px solid var(--primary);font-weight:600}
+.cal-day.disabled{color:#d1d5db;cursor:not-allowed}
+.cal-day.empty{cursor:default}
+
+.time-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.time-slot{padding:10px;border:2px solid #e5e7eb;border-radius:10px;text-align:center;font-size:.85rem;font-weight:500;cursor:pointer;transition:all .2s;background:#fff}
+.time-slot:hover{border-color:var(--primary);color:var(--primary)}
+.time-slot.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+.time-slot.disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+
+.reviews{background:var(--bg2)}
+.reviews-slider{max-width:1200px;margin:0 auto;position:relative;overflow:hidden}
+.reviews-track{display:flex;transition:transform .5s ease}
+.review-card{min-width:100%;padding:0 20px}
+.review-inner{background:var(--card);border-radius:24px;padding:40px;box-shadow:0 4px 20px rgba(0,0,0,0.05);display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start}
+.review-avatar{width:90px;height:90px;border-radius:50%;overflow:hidden;border:3px solid var(--primary-light);flex-shrink:0;background:linear-gradient(135deg,#E9D5FF,#FDE68A)}
+.review-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.review-content .review-stars{color:var(--accent);font-size:1.1rem;margin-bottom:12px;letter-spacing:2px}
+.review-content .review-text{font-size:1.05rem;line-height:1.8;color:var(--text);margin-bottom:16px;font-style:italic}
+.review-content .review-author{font-weight:600}
+.review-content .review-role{font-size:.85rem;color:var(--text-light)}
+.slider-controls{display:flex;justify-content:center;gap:12px;margin-top:30px}
+.slider-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--primary-light);background:transparent;cursor:pointer;font-size:1rem;color:var(--primary);transition:all .3s;display:flex;align-items:center;justify-content:center}
+.slider-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.slider-dots{display:flex;gap:8px;align-items:center}
+.slider-dot{width:10px;height:10px;border-radius:50%;background:#d1d5db;border:none;cursor:pointer;transition:all .3s}
+.slider-dot.active{background:var(--primary);width:30px;border-radius:5px}
+
+.results{max-width:1000px;margin:60px auto 0}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.result-card{background:var(--card);border-radius:20px;padding:28px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+.result-letter{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.result-card h4{font-size:1rem;margin-bottom:8px}
+.result-card p{font-size:.85rem;color:var(--text-light);line-height:1.5}
+.result-bar{height:6px;background:#e5e7eb;border-radius:3px;margin-top:12px;overflow:hidden}
+.result-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--accent));width:0;transition:width 1.5s ease}
+
+.promo-banner{max-width:1200px;margin:60px auto 0;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:28px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:30px;position:relative;overflow:hidden}
+.promo-banner::before{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;background:rgba(255,255,255,0.05);border-radius:50%}
+.promo-banner::after{content:'';position:absolute;bottom:-30%;left:20%;width:300px;height:300px;background:rgba(255,255,255,0.03);border-radius:50%}
+.promo-text{position:relative;z-index:2;color:#fff}
+.promo-text h3{font-size:1.6rem;margin-bottom:8px}
+.promo-text p{opacity:.9;font-size:1rem}
+.promo-cta{position:relative;z-index:2;background:#fff;color:var(--primary-dark);padding:16px 36px;border-radius:50px;border:none;font-weight:700;font-size:1rem;cursor:pointer;transition:all .3s;white-space:nowrap}
+.promo-cta:hover{transform:scale(1.05);box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+
+.footer{background:#1F2937;color:#fff;padding:60px 5% 30px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 40px}
+.footer-brand .logo{color:#fff;margin-bottom:16px}
+.footer-brand p{color:#9CA3AF;font-size:.9rem;line-height:1.7}
+.footer h4{font-size:1rem;margin-bottom:16px}
+.footer ul{list-style:none}
+.footer ul li{margin-bottom:10px}
+.footer ul a{color:#9CA3AF;text-decoration:none;font-size:.9rem;transition:color .3s}
+.footer ul a:hover{color:var(--primary-light)}
+.footer-bottom{border-top:1px solid #374151;padding-top:24px;text-align:center;color:#6B7280;font-size:.85rem;max-width:1200px;margin:0 auto}
+
+.toast{position:fixed;bottom:30px;right:30px;background:var(--card);padding:16px 24px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,0.15);z-index:3000;display:flex;align-items:center;gap:12px;transform:translateX(120%);transition:transform .4s ease;border-left:4px solid #10B981}
+.toast.show{transform:translateX(0)}
+.toast-icon{width:36px;height:36px;border-radius:50%;background:rgba(16,185,129,0.15);color:#10B981;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+
+@media(max-width:1024px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-sub{margin:0 auto 32px}
+  .hero-buttons{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-image{order:-1}
+  .hero-img-wrapper{width:340px;height:340px}
+  .about-grid{grid-template-columns:1fr}
+  .about-features{grid-template-columns:1fr}
+  .review-inner{grid-template-columns:1fr;text-align:center}
+  .review-avatar{margin:0 auto}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);flex-direction:column;padding:20px;gap:16px;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
+  .nav-links.open{display:flex}
+  .burger{display:flex}
+  .nav-cta{display:none}
+  .promo-banner{flex-direction:column;text-align:center}
+  .floating-card{display:none}
+  .services-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){.time-slots{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr}}
+
+.cursor-glow{position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,0.06),transparent 70%);pointer-events:none;z-index:0;transition:transform .15s ease;transform:translate(-50%,-50%)}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));z-index:1001;transition:width .1s}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav class="nav" id="nav">
+  <div class="logo"><div class="logo-icon">✦</div>Елена Морозова</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Главная</a></li>
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openBooking('Консультация')">Записаться</button>
+  <button class="burger" id="burger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-badge"><span class="pulse"></span>🔥 Акция — первая сессия −30%</div>
+      <h1>Путь к <span class="highlight">гармонии</span> начинается с одного шага</h1>
+      <p class="hero-sub">Профессиональная психологическая помощь в безопасном пространстве. Помогу разобраться в себе, наладить отношения и найти внутренние ресурсы для счастливой жизни.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="openBooking('Первая консультация')">Записаться на приём ✨</button>
+        <button class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Узнать об услугах</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num" data-count="12">0</div><div class="stat-label">лет опыта</div></div>
+        <div class="stat-item"><div class="stat-num" data-count="2500">0</div><div class="stat-label">клиентов</div></div>
+        <div class="stat-item"><div class="stat-num" data-count="98">0</div><div class="stat-label">% довольны</div></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-img-wrapper">
+        <div class="hero-img-bg"></div>
+        <div class="hero-photo">
+          <img src="images/elena.jpg" alt="Елена Морозова — психолог" loading="eager">
+        </div>
+        <div class="floating-card fc-1"><div class="fc-icon purple">🎓</div><div class="fc-text"><div class="fc-title">МГУ, клиническая</div><div class="fc-sub">психология</div></div></div>
+        <div class="floating-card fc-2"><div class="fc-icon amber">⭐</div><div class="fc-text"><div class="fc-title">4.9 / 5.0</div><div class="fc-sub">средний рейтинг</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="section-header reveal">
+    <span class="section-tag">Обо мне</span>
+    <h2 class="section-title">Ваш проводник к внутреннему равновесию</h2>
+    <p class="section-sub">Более 12 лет я помогаю людям находить гармонию с собой и окружающим миром</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-img reveal-left">
+      <div class="about-img-main">
+        <img src="images/elena.jpg" alt="Елена Морозова">
+      </div>
+      <div class="about-badge"><div class="ab-num">12+</div><div class="ab-text">лет практики</div></div>
+    </div>
+    <div class="about-content reveal-right">
+      <h2>Елена Морозова</h2>
+      <p>Клинический психолог, кандидат психологических наук. Выпускница МГУ им. Ломоносова, прошла дополнительную сертификацию в области когнитивно-поведенческой терапии.</p>
+      <p>Я верю, что каждый человек обладает внутренними ресурсами для изменений. Моя задача — помочь вам их обнаружить и научиться использовать в повседневной жизни.</p>
+      <div class="about-features">
+        <div class="about-feature"><div class="af-icon">🎓</div><div class="af-text"><div class="af-title">Образование МГУ</div><div class="af-desc">Клиническая психология</div></div></div>
+        <div class="about-feature"><div class="af-icon">📜</div><div class="af-text"><div class="af-title">Сертификат КПТ</div><div class="af-desc">Beck Institute, USA</div></div></div>
+        <div class="about-feature"><div class="af-icon">🧠</div><div class="af-text"><div class="af-title">Кандидат наук</div><div class="af-desc">Автор 20+ публикаций</div></div></div>
+        <div class="about-feature"><div class="af-icon">💜</div><div class="af-text"><div class="af-title">Супервизия</div><div class="af-desc">Регулярная практика</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-header reveal">
+    <span class="section-tag">Услуги</span>
+    <h2 class="section-title">Чем я могу помочь</h2>
+    <p class="section-sub">Выберите подходящий формат работы и запишитесь на удобное время</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal" style="transition-delay:.1s">
+      <div class="sc-icon purple">🧠</div>
+      <h3>Индивидуальная консультация</h3>
+      <p>Личная работа с запросом: тревога, депрессия, самооценка, жизненные кризисы. 60 минут полного внимания.</p>
+      <div class="sc-footer"><div class="sc-price">4 500 ₽ <span>/ 60 мин</span></div><button class="sc-book" onclick="openBooking('Индивидуальная консультация')">Записаться</button></div>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.2s">
+      <div class="sc-icon amber">💑</div>
+      <h3>Семейная терапия</h3>
+      <p>Работа с парой: конфликты, кризисы, восстановление близости. Помогу услышать друг друга.</p>
+      <div class="sc-footer"><div class="sc-price">7 000 ₽ <span>/ 90 мин</span></div><button class="sc-book" onclick="openBooking('Семейная терапия')">Записаться</button></div>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.3s">
+      <div class="sc-icon green">💻</div>
+      <h3>Онлайн-сессия</h3>
+      <p>Полноценная консультация в Zoom из любой точки мира. Такой же эффект, как очно.</p>
+      <div class="sc-footer"><div class="sc-price">3 800 ₽ <span>/ 60 мин</span></div><button class="sc-book" onclick="openBooking('Онлайн-сессия')">Записаться</button></div>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.4s">
+      <div class="sc-icon pink">🌸</div>
+      <h3>Работа с травмой (EMDR)</h3>
+      <p>Деликатная проработка травматического опыта. Безопасное пространство для исцеления.</p>
+      <div class="sc-footer"><div class="sc-price">5 500 ₽ <span>/ 90 мин</span></div><button class="sc-book" onclick="openBooking('Работа с травмой EMDR')">Записаться</button></div>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.5s">
+      <div class="sc-icon blue">👥</div>
+      <h3>Групповая терапия</h3>
+      <p>Поддерживающая группа 6-8 человек. Развитие навыков общения и эмоционального интеллекта.</p>
+      <div class="sc-footer"><div class="sc-price">2 500 ₽ <span>/ встреча</span></div><button class="sc-book" onclick="openBooking('Групповая терапия')">Записаться</button></div>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.6s">
+      <div class="sc-icon teal">🌿</div>
+      <h3>Коучинг-программа</h3>
+      <p>8 недель трансформации: постановка целей, работа с убеждениями, достижение результатов.</p>
+      <div class="sc-footer"><div class="sc-price">35 000 ₽ <span>/ курс</span></div><button class="sc-book" onclick="openBooking('Коучинг-программа')">Записаться</button></div>
+    </div>
+  </div>
+
+  <div class="promo-banner reveal">
+    <div class="promo-text">
+      <h3>🎁 Первая консультация со скидкой 30%</h3>
+      <p>Познакомимся, обсудим ваш запрос и наметим план работы. Без обязательств.</p>
+    </div>
+    <button class="promo-cta" onclick="openBooking('Первая консультация (акция)')">Воспользоваться акцией</button>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews">
+  <div class="section-header reveal">
+    <span class="section-tag">Отзывы</span>
+    <h2 class="section-title">Истории моих клиентов</h2>
+    <p class="section-sub">Реальные отзывы людей, которые прошли путь изменений</p>
+  </div>
+  <div class="reviews-slider reveal">
+    <div class="reviews-track" id="reviewsTrack">
+      <div class="review-card">
+        <div class="review-inner">
+          <div class="review-avatar">
+            <img src="images/anna.jpg" alt="Анна К.">
+          </div>
+          <div class="review-content">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">«Елена помогла мне справиться с паническими атаками, которые мучили меня 3 года. Уже после 5 сессий я почувствовала значительное улучшение. Теперь я живу полной жизнью, путешествую и не боюсь выходить из зоны комфорта.»</p>
+            <div class="review-author">Анна К.</div>
+            <div class="review-role">32 года, менеджер • 6 месяцев терапии</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-inner">
+          <div class="review-avatar">
+            <img src="images/maria.jpg" alt="Мария и Дмитрий">
+          </div>
+          <div class="review-content">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">«Мы с мужем были на грани развода. После семейной терапии у Елены мы научились слышать друг друга. Прошёл год — наши отношения стали крепче, чем когда-либо. Благодарна за сохранённую семью!»</p>
+            <div class="review-author">Мария и Дмитрий</div>
+            <div class="review-role">Семейная пара • 4 месяца терапии</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-inner">
+          <div class="review-avatar">
+            <img src="images/igor.jpg" alt="Игорь С.">
+          </div>
+          <div class="review-content">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">«Обратился с выгоранием и потерей смысла. Елена помогла разобраться в ценностях и найти дело, которое действительно моё. Сейчас я занимаюсь любимым проектом и чувствую себя живым.»</p>
+            <div class="review-author">Игорь С.</div>
+            <div class="review-role">38 лет, предприниматель • 3 месяца работы</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-inner">
+          <div class="review-avatar">
+            <img src="images/olga.jpg" alt="Ольга В.">
+          </div>
+          <div class="review-content">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">«Групповая терапия стала для меня открытием. Я поняла, что не одна в своих переживаниях. Атмосфера принятия и поддержки, которую создаёт Елена, бесценна. Рекомендую всем!»</p>
+            <div class="review-author">Ольга В.</div>
+            <div class="review-role">28 лет, дизайнер • 5 месяцев в группе</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slideReview(-1)">←</button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" onclick="slideReview(1)">→</button>
+    </div>
+  </div>
+
+  <div class="results reveal">
+    <div class="section-header">
+      <span class="section-tag">Результаты от А до Я</span>
+      <h2 class="section-title">Что меняется в жизни клиентов</h2>
+    </div>
+    <div class="results-grid">
+      <div class="result-card"><div class="result-letter">А</div><h4>Активность</h4><p>Возвращается энергия и желание действовать</p><div class="result-bar"><div class="result-bar-fill" data-width="92"></div></div></div>
+      <div class="result-card"><div class="result-letter">Б</div><h4>Баланс</h4><p>Гармония между работой, семьёй и собой</p><div class="result-bar"><div class="result-bar-fill" data-width="88"></div></div></div>
+      <div class="result-card"><div class="result-letter">В</div><h4>Внутренний покой</h4><p>Уходит тревога, приходит уверенность</p><div class="result-bar"><div class="result-bar-fill" data-width="95"></div></div></div>
+      <div class="result-card"><div class="result-letter">Г</div><h4>Гармония</h4><p>Принятие себя и окружающих</p><div class="result-bar"><div class="result-bar-fill" data-width="90"></div></div></div>
+      <div class="result-card"><div class="result-letter">Д</div><h4>Доверие</h4><p>К себе, миру и близким людям</p><div class="result-bar"><div class="result-bar-fill" data-width="87"></div></div></div>
+      <div class="result-card"><div class="result-letter">Е</div><h4>Единство</h4><p>Целостность личности и целей</p><div class="result-bar"><div class="result-bar-fill" data-width="85"></div></div></div>
+      <div class="result-card"><div class="result-letter">Ж</div><h4>Жизнерадостность</h4><p>Радость возвращается в каждый день</p><div class="result-bar"><div class="result-bar-fill" data-width="93"></div></div></div>
+      <div class="result-card"><div class="result-letter">Я</div><h4>Ясность</h4><p>Понимание своих желаний и путей</p><div class="result-bar"><div class="result-bar-fill" data-width="96"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="logo"><div class="logo-icon">✦</div>Елена Морозова</div><p>Профессиональная психологическая помощь. Индивидуальный подход к каждому клиенту.</p></div>
+    <div><h4>Навигация</h4><ul><li><a href="#hero">Главная</a></li><li><a href="#about">Обо мне</a></li><li><a href="#services">Услуги</a></li><li><a href="#reviews">Отзывы</a></li></ul></div>
+    <div><h4>Услуги</h4><ul><li><a href="#services">Индивидуальная</a></li><li><a href="#services">Семейная</a></li><li><a href="#services">Онлайн-сессии</a></li><li><a href="#services">EMDR</a></li></ul></div>
+    <div><h4>Контакты</h4><ul><li><a href="tel:+79991234567">+7 (999) 123-45-67</a></li><li><a href="mailto:elena@psycholog.ru">elena@psycholog.ru</a></li><li><a href="#">Telegram</a></li><li><a href="#">WhatsApp</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2026 Елена Морозова. Все права защищены. • Психологическая помощь с заботой о вас 💜</div>
+</footer>
+
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeBooking()">✕</button>
+    <h3>Онлайн-запись</h3>
+    <p class="modal-sub">Выберите удобную дату и время</p>
+    <div class="form-group"><label>Выбранная услуга</label><input type="text" id="selectedService" readonly style="background:#f9fafb"></div>
+    <div class="calendar">
+      <div class="cal-header"><h4 id="calMonth"></h4><div class="cal-nav"><button onclick="changeMonth(-1)">‹</button><button onclick="changeMonth(1)">›</button></div></div>
+      <div class="cal-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+      <div class="cal-days" id="calDays"></div>
+    </div>
+    <div class="form-group"><label>Доступное время</label><div class="time-slots" id="timeSlots">
+      <button class="time-slot" onclick="selectTime(this)">10:00</button>
+      <button class="time-slot" onclick="selectTime(this)">11:30</button>
+      <button class="time-slot" onclick="selectTime(this)">13:00</button>
+      <button class="time-slot" onclick="selectTime(this)">14:30</button>
+      <button class="time-slot" onclick="selectTime(this)">16:00</button>
+      <button class="time-slot" onclick="selectTime(this)">17:30</button>
+      <button class="time-slot" onclick="selectTime(this)">19:00</button>
+      <button class="time-slot" onclick="selectTime(this)">20:30</button>
+      <button class="time-slot disabled">22:00</button>
+    </div></div>
+    <div class="form-group"><label>Ваше имя</label><input type="text" id="clientName" placeholder="Как к вам обращаться?"></div>
+    <div class="form-group"><label>Телефон</label><input type="tel" id="clientPhone" placeholder="+7 (___) ___-__-__"></div>
+    <div class="form-group"><label>Комментарий (необязательно)</label><textarea id="clientComment" placeholder="Кратко опишите ваш запрос..."></textarea></div>
+    <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitBooking()">Подтвердить запись ✨</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="toast-icon">✓</div>
+  <div><div style="font-weight:600;font-size:.9rem">Запись подтверждена!</div><div style="font-size:.8rem;color:var(--text-light)">Мы свяжемся с вами в ближайшее время</div></div>
+</div>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('scrollProgress').style.width = pct + '%';
+});
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.querySelector('.result-bar-fill')) {
+        e.target.querySelectorAll('.result-bar-fill').forEach(b => { b.style.width = b.dataset.width + '%'; });
+      }
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target; const target = +el.dataset.count; const dur = 1500; const start = performance.now();
+      const animate = (now) => { const p = Math.min((now - start) / dur, 1); el.textContent = Math.floor(p * target).toLocaleString('ru-RU'); if (p < 1) requestAnimationFrame(animate); else el.textContent = target.toLocaleString('ru-RU'); };
+      requestAnimationFrame(animate); counterObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+let currentReview = 0;
+const track = document.getElementById('reviewsTrack');
+const totalReviews = document.querySelectorAll('.review-card').length;
+const dotsContainer = document.getElementById('sliderDots');
+for (let i = 0; i < totalReviews; i++) {
+  const dot = document.createElement('button');
+  dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goToReview(i);
+  dotsContainer.appendChild(dot);
+}
+function goToReview(i) {
+  currentReview = (i + totalReviews) % totalReviews;
+  track.style.transform = `translateX(-${currentReview * 100}%)`;
+  document.querySelectorAll('.slider-dot').forEach((d, idx) => d.classList.toggle('active', idx === currentReview));
+}
+function slideReview(dir) { goToReview(currentReview + dir); }
+setInterval(() => slideReview(1), 6000);
+
+let calDate = new Date();
+const today = new Date(); today.setHours(0,0,0,0);
+const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+function renderCalendar() {
+  const year = calDate.getFullYear(); const month = calDate.getMonth();
+  document.getElementById('calMonth').textContent = `${monthNames[month]} ${year}`;
+  const firstDay = new Date(year, month, 1).getDay();
+  const offset = firstDay === 0 ? 6 : firstDay - 1;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const container = document.getElementById('calDays'); container.innerHTML = '';
+  for (let i = 0; i < offset; i++) { const empty = document.createElement('button'); empty.className = 'cal-day empty'; container.appendChild(empty); }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const btn = document.createElement('button'); btn.className = 'cal-day'; btn.textContent = d;
+    const thisDate = new Date(year, month, d); thisDate.setHours(0,0,0,0);
+    if (thisDate < today || thisDate.getDay() === 0) btn.classList.add('disabled');
+    else btn.onclick = () => selectDate(btn);
+    if (thisDate.getTime() === today.getTime()) btn.classList.add('today');
+    container.appendChild(btn);
+  }
+}
+function changeMonth(dir) { calDate.setMonth(calDate.getMonth() + dir); renderCalendar(); }
+function selectDate(btn) {
+  document.querySelectorAll('.cal-day').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.querySelectorAll('.time-slot').forEach(s => { if (!s.classList.contains('disabled')) { s.classList.toggle('disabled', Math.random() < 0.2); s.classList.remove('selected'); } });
+}
+renderCalendar();
+function selectTime(btn) { if (btn.classList.contains('disabled')) return; document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected')); btn.classList.add('selected'); }
+
+function openBooking(service) { document.getElementById('selectedService').value = service; document.getElementById('bookingModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeBooking() { document.getElementById('bookingModal').classList.remove('active'); document.body.style.overflow = ''; }
+document.getElementById('bookingModal').addEventListener('click', e => { if (e.target.id === 'bookingModal') closeBooking(); });
+
+function submitBooking() {
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const date = document.querySelector('.cal-day.selected');
+  const time = document.querySelector('.time-slot.selected');
+  if (!name || !phone) { alert('Пожалуйста, заполните имя и телефон'); return; }
+  if (!date) { alert('Пожалуйста, выберите дату'); return; }
+  if (!time) { alert('Пожалуйста, выберите время'); return; }
+  closeBooking();
+  const toast = document.getElementById('toast'); toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+  document.getElementById('clientName').value = ''; document.getElementById('clientPhone').value = ''; document.getElementById('clientComment').value = '';
+  document.querySelectorAll('.cal-day').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+}
+document.querySelectorAll('.nav-links a').forEach(a => { a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')); });
+</script>
+</body>
+</html>
